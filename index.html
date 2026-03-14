@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mirror — Luxury Salon & Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #120810;
+  --bg2:       #1c0f18;
+  --bg3:       #251520;
+  --rose:      #C4818C;
+  --rose-lt:   #E8B4BB;
+  --gold:      #C9A07A;
+  --gold-lt:   #F0D4B0;
+  --ivory:     #FDF5F0;
+  --cream:     #F0E6DF;
+  --muted:     #9A7A80;
+  --border:    rgba(196,129,140,0.18);
+  --border-g:  rgba(201,160,122,0.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ─────────────────────────────────────── */
+#cursor{position:fixed;width:10px;height:10px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s;mix-blend-mode:screen;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--rose);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;opacity:.5;}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{transform:translate(-50%,-50%) scale(2.5);background:var(--gold);}
+
+/* ── FLOATING PETALS ───────────────────────────────────── */
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:0;animation:petalFall linear infinite;}
+@keyframes petalFall{
+  0%{transform:translateY(-60px) rotate(0deg);opacity:0;}
+  10%{opacity:.35;}
+  90%{opacity:.2;}
+  100%{transform:translateY(110vh) rotate(720deg) translateX(60px);opacity:0;}
+}
+
+/* ── GRAIN OVERLAY ─────────────────────────────────────── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:998;opacity:.4;
+}
+
+/* ── NAV ───────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:linear-gradient(to bottom,rgba(18,8,16,.95),transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled{padding:12px 48px;background:rgba(18,8,16,.97);}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:24px;
+  color:var(--ivory);letter-spacing:1px;
+  cursor:pointer;
+}
+.nav-logo span{color:var(--rose);}
+.nav-tabs{display:flex;gap:6px;}
+.nav-tab{
+  background:none;border:none;
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);padding:8px 18px;border-radius:40px;
+  cursor:pointer;transition:all .3s;position:relative;
+}
+.nav-tab:hover{color:var(--ivory);}
+.nav-tab.active{color:var(--rose-lt);background:rgba(196,129,140,.12);border:1px solid var(--border);}
+.nav-book{
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  border:none;color:#fff;font-family:'Jost',sans-serif;
+  font-weight:400;font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;padding:10px 24px;border-radius:40px;
+  cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(196,129,140,.3);
+}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,129,140,.45);}
+
+/* ── TAB PANELS ────────────────────────────────────────── */
+.tab-panel{display:none;animation:panelIn .5s ease;}
+.tab-panel.active{display:block;}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════════════════════════════════════════
+   HOME TAB
+══════════════════════════════════════════════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover no-repeat;
+  transform:scale(1.08);
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1.15) translateX(20px);}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(18,8,16,.82) 0%,rgba(18,8,16,.55) 50%,rgba(18,8,16,.75) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 24px;
+  max-width:780px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);
+  padding:6px 20px;border-radius:40px;
+  font-size:10px;letter-spacing:5px;color:var(--rose-lt);
+  text-transform:uppercase;margin-bottom:28px;
+  background:rgba(196,129,140,.06);
+  animation:fadeUp .8s ease .2s both;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(56px,10vw,110px);
+  font-weight:400;font-style:italic;
+  line-height:1;margin-bottom:10px;
+  animation:fadeUp 1s ease .4s both;
+}
+.hero-title em{color:var(--rose);font-style:normal;}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-style:italic;
+  color:var(--cream);opacity:.75;
+  letter-spacing:2px;margin-bottom:40px;
+  animation:fadeUp .9s ease .6s both;
+}
+.hero-actions{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s ease .8s both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--rose),#a85060);
+  border:none;color:#fff;font-family:'Jost',sans-serif;
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  padding:16px 40px;border-radius:40px;cursor:pointer;
+  transition:all .3s;box-shadow:0 6px 28px rgba(196,129,140,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(196,129,140,.5);}
+.btn-outline{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.25);
+  color:var(--ivory);font-family:'Jost',sans-serif;
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  padding:16px 40px;border-radius:40px;cursor:pointer;
+  transition:all .3s;
+}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose-lt);transform:translateY(-3px);}
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp 1s ease 1.2s both;
+}
+.hero-scroll span{font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--rose),transparent);animation:scrollPulse 2s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* WHY US */
+.why-section{
+  padding:100px 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;max-width:1200px;margin:0 auto;
+}
+.why-img-wrap{position:relative;}
+.why-img{
+  width:100%;height:520px;object-fit:cover;
+  border-radius:4px 80px 4px 4px;
+  display:block;
+}
+.why-img-badge{
+  position:absolute;bottom:-24px;right:-24px;
+  width:140px;height:140px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 40px rgba(196,129,140,.4);
+}
+.why-img-badge strong{font-family:'Playfair Display',serif;font-size:32px;color:#fff;}
+.why-img-badge span{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.8);text-transform:uppercase;}
+.why-text .section-tag{font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;margin-bottom:14px;}
+.why-text h2{font-family:'Playfair Display',serif;font-size:44px;line-height:1.15;font-style:italic;margin-bottom:20px;}
+.why-text p{color:var(--muted);line-height:1.8;font-size:15px;margin-bottom:32px;}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px;}
+.feature-pill{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border:1px solid var(--border);border-radius:12px;
+  background:rgba(196,129,140,.04);font-size:13px;
+  transition:all .3s;
+}
+.feature-pill:hover{border-color:var(--rose);background:rgba(196,129,140,.08);}
+.feature-pill .icon{font-size:18px;}
+
+/* SERVICES PREVIEW */
+.preview-section{padding:80px 48px;max-width:1200px;margin:0 auto;}
+.section-header-row{
+  display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;
+}
+.section-header-row .tag{font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;display:block;margin-bottom:10px;}
+.section-header-row h2{font-family:'Playfair Display',serif;font-size:42px;font-style:italic;}
+.see-all{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  padding:10px 22px;border-radius:40px;cursor:pointer;transition:all .3s;white-space:nowrap;
+}
+.see-all:hover{border-color:var(--rose);color:var(--rose-lt);}
+.service-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.svc-card{
+  position:relative;overflow:hidden;border-radius:16px;
+  height:320px;cursor:pointer;
+  border:1px solid var(--border);
+  transition:transform .4s,box-shadow .4s;
+}
+.svc-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(196,129,140,.25);}
+.svc-card-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+}
+.svc-card:hover .svc-card-img{transform:scale(1.1);}
+.svc-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(18,8,16,.92) 0%,rgba(18,8,16,.2) 60%,transparent 100%);
+}
+.svc-card-body{
+  position:absolute;bottom:0;left:0;right:0;padding:24px 20px;
+}
+.svc-card-tag{font-size:9px;letter-spacing:4px;color:var(--rose-lt);text-transform:uppercase;display:block;margin-bottom:6px;}
+.svc-card-title{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;margin-bottom:4px;}
+.svc-card-from{font-size:12px;color:var(--muted);}
+.svc-card-from span{color:var(--gold-lt);font-weight:400;}
+.svc-card-arrow{
+  position:absolute;top:16px;right:16px;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  opacity:0;transform:translateY(-4px);transition:all .3s;
+}
+.svc-card:hover .svc-card-arrow{opacity:1;transform:translateY(0);}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 48px;background:var(--bg2);margin:60px 0;}
+.testimonials .inner{max-width:1000px;margin:0 auto;text-align:center;}
+.testimonials .section-tag{font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;margin-bottom:14px;display:block;}
+.testimonials h2{font-family:'Playfair Display',serif;font-size:40px;font-style:italic;margin-bottom:56px;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.testi-card{
+  padding:32px 28px;border:1px solid var(--border);border-radius:16px;
+  background:rgba(196,129,140,.03);text-align:left;
+  transition:all .3s;position:relative;
+}
+.testi-card:hover{border-color:var(--rose);transform:translateY(-4px);}
+.testi-quote{font-size:40px;color:var(--rose);opacity:.3;font-family:Georgia,serif;line-height:1;margin-bottom:12px;}
+.testi-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--cream);line-height:1.7;margin-bottom:20px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--rose);
+}
+.testi-name{font-size:13px;font-weight:400;color:var(--ivory);}
+.testi-stars{font-size:10px;color:var(--gold);}
+
+/* ══════════════════════════════════════════════════════
+   SERVICES TAB
+══════════════════════════════════════════════════════ */
+.services-page{padding:100px 48px 80px;max-width:1200px;margin:0 auto;}
+.services-hero-text{text-align:center;margin-bottom:56px;}
+.services-hero-text .tag{font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;display:block;margin-bottom:12px;}
+.services-hero-text h1{font-family:'Playfair Display',serif;font-size:52px;font-style:italic;margin-bottom:12px;}
+.services-hero-text p{color:var(--muted);font-size:15px;max-width:500px;margin:0 auto;}
+
+/* Category filter */
+.cat-filter{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:52px;
+}
+.cat-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);font-family:'Jost',sans-serif;font-weight:300;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  padding:10px 22px;border-radius:40px;cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;gap:8px;
+}
+.cat-btn:hover{border-color:var(--rose);color:var(--ivory);}
+.cat-btn.active{
+  background:linear-gradient(135deg,var(--rose),#a85060);
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 20px rgba(196,129,140,.3);
+}
+.cat-btn .cat-icon{font-size:15px;}
+
+/* Service category section */
+.cat-section{margin-bottom:60px;}
+.cat-section.hidden{display:none;}
+.cat-title-row{
+  display:flex;align-items:center;gap:20px;margin-bottom:28px;
+}
+.cat-title-row h3{font-family:'Playfair Display',serif;font-size:28px;font-style:italic;}
+.cat-line{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);}
+.cat-img-banner{
+  width:100%;height:200px;object-fit:cover;border-radius:16px;
+  margin-bottom:28px;position:relative;overflow:hidden;
+}
+.cat-banner-wrap{position:relative;border-radius:16px;overflow:hidden;margin-bottom:28px;}
+.cat-banner-img{width:100%;height:200px;object-fit:cover;display:block;}
+.cat-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(18,8,16,.8),rgba(18,8,16,.3));
+  display:flex;flex-direction:column;justify-content:center;padding:32px;
+}
+.cat-banner-overlay h3{font-family:'Playfair Display',serif;font-size:32px;font-style:italic;margin-bottom:6px;}
+.cat-banner-overlay p{color:var(--muted);font-size:13px;}
+.services-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+
+/* service row styled */
+.svc-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border:1px solid var(--border);border-radius:12px;
+  background:rgba(196,129,140,.03);
+  transition:all .3s;cursor:default;
+  gap:12px;
+}
+.svc-row:hover{border-color:var(--rose);background:rgba(196,129,140,.07);transform:translateX(4px);}
+.svc-row-left{display:flex;align-items:center;gap:12px;}
+.svc-row-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));flex-shrink:0;
+}
+.svc-row-name{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--cream);}
+.svc-row-price{
+  font-family:'Jost',sans-serif;font-weight:400;font-size:14px;
+  color:var(--gold-lt);white-space:nowrap;
+}
+.svc-row-price .cur{font-size:11px;opacity:.6;margin-right:1px;}
+.svc-row-dual{font-size:13px;color:var(--gold-lt);text-align:right;}
+.svc-row-dual small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;}
+
+/* bridal highlight */
+.bridal-box{
+  border:1px solid rgba(201,160,122,.35);
+  border-radius:16px;padding:32px;
+  background:linear-gradient(135deg,rgba(201,160,122,.06),transparent);
+  position:relative;overflow:hidden;margin-top:12px;
+}
+.bridal-box::before{
+  content:'✦ SIGNATURE COLLECTION ✦';
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  font-family:'Jost',sans-serif;font-size:9px;letter-spacing:4px;color:#1c0f18;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  padding:5px 20px;border-radius:0 0 12px 12px;
+}
+.bridal-box .services-grid-2{margin-top:16px;}
+
+/* ══════════════════════════════════════════════════════
+   GALLERY TAB
+══════════════════════════════════════════════════════ */
+.gallery-page{padding:100px 48px 80px;max-width:1200px;margin:0 auto;}
+.gallery-page .page-header{text-align:center;margin-bottom:52px;}
+.gallery-page .page-header .tag{font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;display:block;margin-bottom:12px;}
+.gallery-page .page-header h1{font-family:'Playfair Display',serif;font-size:52px;font-style:italic;margin-bottom:12px;}
+.gallery-page .page-header p{color:var(--muted);font-size:15px;}
+.gallery-grid{
+  columns:3;gap:16px;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:16px;position:relative;
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--border);
+}
+.gallery-item img{width:100%;display:block;transition:transform .5s ease;}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(18,8,16,.8),transparent);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:20px;
+}
+.gallery-item:hover .gallery-item-overlay{opacity:1;}
+.gallery-item-label{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ivory);}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;inset:0;background:rgba(18,8,16,.96);
+  z-index:990;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(20px);
+}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:80vw;max-height:85vh;border-radius:8px;object-fit:contain;}
+.lightbox-close{
+  position:absolute;top:28px;right:32px;
+  background:none;border:1px solid var(--border);color:var(--ivory);
+  width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+}
+.lightbox-close:hover{border-color:var(--rose);color:var(--rose);}
+
+/* ══════════════════════════════════════════════════════
+   BOOK NOW TAB
+══════════════════════════════════════════════════════ */
+.booking-page{padding:100px 48px 80px;max-width:900px;margin:0 auto;}
+.booking-page .page-header{text-align:center;margin-bottom:52px;}
+.booking-page .page-header .tag{font-size:10px;letter-spacing:5px;color:var(--rose);text-transform:uppercase;display:block;margin-bottom:12px;}
+.booking-page .page-header h1{font-family:'Playfair Display',serif;font-size:52px;font-style:italic;margin-bottom:12px;}
+.booking-page .page-header p{color:var(--muted);font-size:15px;}
+
+/* Steps */
+.steps-bar{
+  display:flex;align-items:center;margin-bottom:52px;
+}
+.step{display:flex;align-items:center;flex:1;}
+.step-circle{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:400;
+  border:1px solid var(--border);color:var(--muted);
+  transition:all .4s;flex-shrink:0;
+}
+.step.active .step-circle{
+  background:linear-gradient(135deg,var(--rose),#a85060);
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 18px rgba(196,129,140,.4);
+}
+.step.done .step-circle{
+  background:var(--bg3);border-color:var(--rose);color:var(--rose);
+}
+.step-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-left:10px;white-space:nowrap;}
+.step.active .step-label{color:var(--rose-lt);}
+.step-line{flex:1;height:1px;background:var(--border);margin:0 16px;}
+.step-line.done{background:linear-gradient(to right,var(--rose),var(--border));}
+
+/* Step panels */
+.step-panel{display:none;}
+.step-panel.active{display:block;animation:panelIn .4s ease;}
+
+/* Service selection */
+.service-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
+.svc-select-card{
+  border:1px solid var(--border);border-radius:16px;
+  padding:22px 18px;cursor:pointer;transition:all .3s;
+  background:rgba(196,129,140,.03);text-align:center;
+  position:relative;overflow:hidden;
+}
+.svc-select-card:hover{border-color:var(--rose);background:rgba(196,129,140,.06);}
+.svc-select-card.selected{
+  border-color:var(--rose);background:rgba(196,129,140,.12);
+}
+.svc-select-card.selected::after{
+  content:'✓';
+  position:absolute;top:10px;right:12px;
+  font-size:12px;color:var(--rose);
+}
+.svc-select-icon{font-size:28px;margin-bottom:10px;display:block;}
+.svc-select-name{font-family:'Cormorant Garamond',serif;font-size:17px;margin-bottom:4px;}
+.svc-select-from{font-size:11px;color:var(--muted);}
+
+/* Specific service dropdown */
+.specific-service-wrap{margin-bottom:28px;}
+.form-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px;}
+.form-select,.form-input,.form-textarea{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  color:var(--ivory);font-family:'Jost',sans-serif;font-weight:300;font-size:14px;
+  padding:14px 18px;border-radius:12px;outline:none;transition:border-color .3s;
+  appearance:none;
+}
+.form-select:focus,.form-input:focus,.form-textarea:focus{border-color:var(--rose);}
+.form-select option{background:var(--bg3);}
+.form-textarea{resize:vertical;min-height:90px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.form-group{margin-bottom:20px;}
+
+/* Date picker */
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px;}
+.date-day-name{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;text-align:center;padding-bottom:6px;}
+.date-cell{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:10px;font-size:13px;
+  cursor:pointer;transition:all .3s;color:var(--muted);
+}
+.date-cell:hover:not(.disabled){border-color:var(--rose);color:var(--ivory);}
+.date-cell.today{color:var(--rose-lt);border-color:rgba(196,129,140,.3);}
+.date-cell.selected{background:linear-gradient(135deg,var(--rose),#a85060);border-color:transparent;color:#fff;}
+.date-cell.disabled{opacity:.25;cursor:not-allowed;}
+.date-cell.empty{border:none;cursor:default;}
+.date-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.date-nav button{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  width:34px;height:34px;border-radius:50%;cursor:pointer;transition:all .3s;font-size:14px;
+}
+.date-nav button:hover{border-color:var(--rose);color:var(--rose);}
+.date-nav h4{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;}
+
+/* Time slots */
+.time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.time-slot{
+  border:1px solid var(--border);border-radius:10px;
+  padding:12px 6px;text-align:center;font-size:13px;cursor:pointer;
+  transition:all .3s;color:var(--muted);
+}
+.time-slot:hover:not(.booked){border-color:var(--rose);color:var(--ivory);}
+.time-slot.selected{background:linear-gradient(135deg,var(--rose),#a85060);border-color:transparent;color:#fff;}
+.time-slot.booked{
+  background:rgba(255,255,255,.03);color:rgba(255,255,255,.2);
+  cursor:not-allowed;position:relative;text-decoration:line-through;
+}
+.slots-legend{display:flex;gap:24px;margin-bottom:28px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+.legend-dot{width:10px;height:10px;border-radius:2px;}
+.legend-dot.avail{background:var(--border);}
+.legend-dot.taken{background:rgba(255,255,255,.08);}
+.legend-dot.sel{background:var(--rose);}
+
+/* Booking form */
+.booking-form{padding:32px;border:1px solid var(--border);border-radius:20px;background:rgba(196,129,140,.03);}
+.booking-summary{
+  padding:24px;border:1px solid var(--border-g);border-radius:16px;
+  background:rgba(201,160,122,.05);margin-bottom:28px;
+}
+.booking-summary h4{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin-bottom:16px;color:var(--gold-lt);}
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:14px;}
+.summary-row:last-child{border:none;}
+.summary-row span:first-child{color:var(--muted);}
+.summary-row span:last-child{color:var(--ivory);}
+
+.btn-next,.btn-back,.btn-confirm{
+  font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;padding:15px 36px;border-radius:40px;cursor:pointer;transition:all .3s;border:none;
+}
+.btn-next,.btn-confirm{
+  background:linear-gradient(135deg,var(--rose),#a85060);color:#fff;
+  box-shadow:0 4px 20px rgba(196,129,140,.3);
+}
+.btn-next:hover,.btn-confirm:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(196,129,140,.45);}
+.btn-back{background:none;border:1px solid var(--border);color:var(--muted);}
+.btn-back:hover{border-color:var(--rose);color:var(--rose-lt);}
+.btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:24px;}
+
+/* Conflict warning */
+.conflict-msg{
+  display:none;padding:14px 18px;border:1px solid rgba(255,160,100,.3);
+  border-radius:12px;background:rgba(255,120,80,.05);color:#ffb090;
+  font-size:13px;margin-top:12px;
+}
+.conflict-msg.show{display:flex;align-items:center;gap:10px;}
+
+/* Confirmation */
+.confirmation{
+  text-align:center;padding:60px 40px;
+  border:1px solid var(--border-g);border-radius:20px;
+  background:rgba(201,160,122,.04);
+  animation:panelIn .6s ease;
+}
+.confirm-icon{font-size:56px;margin-bottom:24px;animation:bounceIn .6s ease .2s both;}
+@keyframes bounceIn{0%{transform:scale(0);}70%{transform:scale(1.1);}100%{transform:scale(1);}}
+.confirmation h2{font-family:'Playfair Display',serif;font-size:38px;font-style:italic;margin-bottom:12px;color:var(--gold-lt);}
+.confirmation p{color:var(--muted);font-size:15px;line-height:1.8;max-width:420px;margin:0 auto 32px;}
+.confirm-details{
+  display:inline-grid;grid-template-columns:1fr 1fr;gap:16px;
+  margin-bottom:36px;text-align:left;
+}
+.confirm-item{
+  padding:16px 20px;border:1px solid var(--border);border-radius:12px;
+  background:rgba(196,129,140,.04);
+}
+.confirm-item label{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px;}
+.confirm-item span{font-size:14px;color:var(--ivory);}
+
+/* ── FOOTER ────────────────────────────────────────── */
+.site-footer{
+  padding:60px 48px;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  max-width:1200px;margin:0 auto;
+}
+.footer-brand .logo{font-family:'Playfair Display',serif;font-style:italic;font-size:28px;margin-bottom:12px;}
+.footer-brand .logo span{color:var(--rose);}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;max-width:260px;}
+.footer-col h5{font-family:'Jost',sans-serif;font-weight:400;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:18px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{color:var(--muted);font-size:13px;text-decoration:none;transition:color .3s;cursor:pointer;}
+.footer-col ul li a:hover{color:var(--rose-lt);}
+.footer-bottom{
+  text-align:center;padding:24px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+  background:var(--bg2);
+}
+
+/* ── SCROLL ANIMATIONS ─────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:all .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* ── SHARED ─────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-tabs{display:none;}
+  .why-section,.testi-grid,.service-cards,.service-select-grid{grid-template-columns:1fr;}
+  .services-page,.booking-page,.gallery-page{padding:100px 20px 60px;}
+  .gallery-grid{columns:2;}
+  .time-slots{grid-template-columns:repeat(3,1fr);}
+  .site-footer{grid-template-columns:1fr 1fr;padding:40px 20px;}
+  .mobile-menu-btn{display:flex!important;}
+}
+.mobile-menu-btn{
+  display:none;background:none;border:1px solid var(--border);
+  color:var(--ivory);width:38px;height:38px;border-radius:8px;
+  align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PETALS -->
+<div id="petals-container"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="switchTab('home')">The <span>Mirror</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('home')">Home</button>
+    <button class="nav-tab" onclick="switchTab('services')">Services</button>
+    <button class="nav-tab" onclick="switchTab('gallery')">Gallery</button>
+    <button class="nav-tab" onclick="switchTab('book')">Book Now</button>
+  </div>
+  <button class="nav-book" onclick="switchTab('book')">✦ Book Now</button>
+</nav>
+
+<!-- ══════ HOME TAB ══════ -->
+<div id="tab-home" class="tab-panel active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ &nbsp; Premium Luxury Salon &nbsp; ✦</div>
+      <h1 class="hero-title">The <em>Mirror</em></h1>
+      <p class="hero-sub">Where every reflection is flawless</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="switchTab('book')">Book Your Session</button>
+        <button class="btn-outline" onclick="switchTab('services')">Explore Services</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <div class="why-section reveal">
+    <div class="why-img-wrap">
+      <img class="why-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80" alt="Luxury treatment" loading="lazy">
+      <div class="why-img-badge">
+        <strong>5★</strong>
+        <span>Rated</span>
+      </div>
+    </div>
+    <div class="why-text">
+      <p class="section-tag">Our Story</p>
+      <h2>Crafted for Her, <br>Perfected for You</h2>
+      <p>The Mirror is where luxury meets artistry. Every treatment is curated with premium products, expert hands, and a deep understanding of what it means to feel truly radiant — inside and out.</p>
+      <div class="why-features">
+        <div class="feature-pill"><span class="icon">🌸</span> Premium Products</div>
+        <div class="feature-pill"><span class="icon">✨</span> Expert Stylists</div>
+        <div class="feature-pill"><span class="icon">🕊</span> Private Suites</div>
+        <div class="feature-pill"><span class="icon">💆</span> Holistic Wellness</div>
+      </div>
+      <button class="btn-primary" onclick="switchTab('services')">View All Services</button>
+    </div>
+  </div>
+
+  <!-- Service Preview Cards -->
+  <div class="preview-section reveal">
+    <div class="section-header-row">
+      <div>
+        <span class="tag">Our Expertise</span>
+        <h2>Signature Services</h2>
+      </div>
+      <button class="see-all" onclick="switchTab('services')">View All →</button>
+    </div>
+    <div class="service-cards">
+      <div class="svc-card" onclick="switchTab('services','hair')">
+        <img class="svc-card-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair" loading="lazy">
+        <div class="svc-card-overlay"></div>
+        <div class="svc-card-body">
+          <span class="svc-card-tag">Section 01</span>
+          <div class="svc-card-title">Hair</div>
+          <div class="svc-card-from">From <span>₹300</span></div>
+        </div>
+        <div class="svc-card-arrow">→</div>
+      </div>
+      <div class="svc-card" onclick="switchTab('services','skin')">
+        <img class="svc-card-img" src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Skin" loading="lazy">
+        <div class="svc-card-overlay"></div>
+        <div class="svc-card-body">
+          <span class="svc-card-tag">Section 02</span>
+          <div class="svc-card-title">Skin</div>
+          <div class="svc-card-from">From <span>₹500</span></div>
+        </div>
+        <div class="svc-card-arrow">→</div>
+      </div>
+      <div class="svc-card" onclick="switchTab('services','makeup')">
+        <img class="svc-card-img" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Makeup" loading="lazy">
+        <div class="svc-card-overlay"></div>
+        <div class="svc-card-body">
+          <span class="svc-card-tag">Section 03</span>
+          <div class="svc-card-title">Makeup</div>
+          <div class="svc-card-from">From <span>₹3,500</span></div>
+        </div>
+        <div class="svc-card-arrow">→</div>
+      </div>
+      <div class="svc-card" onclick="switchTab('services','nails')">
+        <img class="svc-card-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nails" loading="lazy">
+        <div class="svc-card-overlay"></div>
+        <div class="svc-card-body">
+          <span class="svc-card-tag">Section 04</span>
+          <div class="svc-card-title">Nails</div>
+          <div class="svc-card-from">From <span>₹300</span></div>
+        </div>
+        <div class="svc-card-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="testimonials reveal">
+    <div class="inner">
+      <span class="section-tag">Client Love</span>
+      <h2>What She Said</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">My bridal makeup was absolutely stunning. Every guest kept asking who did my look. The Mirror is truly in a league of its own!</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Priya">
+            <div><div class="testi-name">Priya Sharma</div><div class="testi-stars">★★★★★</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">The Keratin treatment completely transformed my hair. The salon ambiance is so luxurious, it felt like a five-star spa experience.</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Neha">
+            <div><div class="testi-name">Neha Kapoor</div><div class="testi-stars">★★★★★</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">From the Derma AgeSmart facial to the full body reflexology — I left feeling like a completely new person. Highly recommend!</p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Ananya">
+            <div><div class="testi-name">Ananya Mehta</div><div class="testi-stars">★★★★★</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div style="background:var(--bg2);">
+    <div class="site-footer">
+      <div class="footer-brand">
+        <div class="logo">The <span>Mirror</span></div>
+        <p>A premium sanctuary for hair, skin, makeup & nails. Crafted for women who deserve nothing but the finest.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a onclick="switchTab('services','hair')">Hair</a></li>
+          <li><a onclick="switchTab('services','skin')">Skin Care</a></li>
+          <li><a onclick="switchTab('services','makeup')">Makeup</a></li>
+          <li><a onclick="switchTab('services','nails')">Nails</a></li>
+          <li><a onclick="switchTab('services','wellness')">Wellness</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Visit</h5>
+        <ul>
+          <li><a>Mon – Sat: 10am – 8pm</a></li>
+          <li><a>Sunday: 11am – 6pm</a></li>
+          <li><a>📞 8999009879</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Quick</h5>
+        <ul>
+          <li><a onclick="switchTab('book')">Book Now</a></li>
+          <li><a onclick="switchTab('gallery')">Gallery</a></li>
+          <li><a onclick="switchTab('home')">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 The Mirror · All Rights Reserved · Crafted with ♡</div>
+  </div>
+
+</div>
+
+<!-- ══════ SERVICES TAB ══════ -->
+<div id="tab-services" class="tab-panel">
+  <div class="services-page">
+    <div class="services-hero-text">
+      <span class="tag">Our Complete Menu</span>
+      <h1>All Services</h1>
+      <p>Handcrafted experiences designed to make you feel your most radiant self</p>
+    </div>
+
+    <div class="cat-filter">
+      <button class="cat-btn active" onclick="filterCat('all',this)"><span class="cat-icon">✦</span> All Services</button>
+      <button class="cat-btn" onclick="filterCat('hair',this)"><span class="cat-icon">💇</span> Hair</button>
+      <button class="cat-btn" onclick="filterCat('colour',this)"><span class="cat-icon">🎨</span> Colour</button>
+      <button class="cat-btn" onclick="filterCat('skin',this)"><span class="cat-icon">✨</span> Skin</button>
+      <button class="cat-btn" onclick="filterCat('makeup',this)"><span class="cat-icon">💄</span> Makeup</button>
+      <button class="cat-btn" onclick="filterCat('wellness',this)"><span class="cat-icon">🌿</span> Wellness</button>
+      <button class="cat-btn" onclick="filterCat('nails',this)"><span class="cat-icon">💅</span> Nails</button>
+    </div>
+
+    <!-- HAIR -->
+    <div class="cat-section" data-cat="hair">
+      <div class="cat-banner-wrap">
+        <img class="cat-banner-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&q=80" alt="Hair">
+        <div class="cat-banner-overlay">
+          <h3>Hair Services</h3>
+          <p>Cut · Blow Dry · Ironing · Treatments · Botox</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;">
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Hair Cut</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Flicks Cut</span></div><span class="svc-row-price"><span class="cur">₹</span>300</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Styling Hair Cut</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Advance Hair Cut</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Oil Massage</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Blow Dry</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>800</span></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Ironing</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>800</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Hair Treatment</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Hair Repairing</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Anti Dandruff</span></div><span class="svc-row-price"><span class="cur">₹</span>1,200</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Hydration Spa</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Keratin + Botox -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;">
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Keratin / Cysteine</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Crown</span></div><span class="svc-row-price"><span class="cur">₹</span>2,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>4,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>6,000</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Hair Botox</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Flicks</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Crown</span></div><span class="svc-row-price"><span class="cur">₹</span>2,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>4,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>5,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>6,500</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLOUR -->
+    <div class="cat-section" data-cat="colour">
+      <div class="cat-banner-wrap">
+        <img class="cat-banner-img" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200&q=80" alt="Colour">
+        <div class="cat-banner-overlay">
+          <h3>Colour & Highlights</h3>
+          <p>Global · Ammonia Free · Highlights · Tongs</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Hair Colour</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Root Touch Up</span></div><span class="svc-row-price"><span class="cur">₹</span>1,200</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Ammonia Free Touch Up</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Global · Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>3,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Global · Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>4,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Ammonia Free · Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>4,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Global · Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Ammonia Free · Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Ammonia Free · Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>6,000</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Tongs</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>800</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Highlights</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Per Streak</span></div><span class="svc-row-price"><span class="cur">₹</span>300</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>3,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Below Shoulder</span></div><span class="svc-row-price"><span class="cur">₹</span>4,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up To Waist</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKIN -->
+    <div class="cat-section" data-cat="skin">
+      <div class="cat-banner-wrap">
+        <img class="cat-banner-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=80" alt="Skin">
+        <div class="cat-banner-overlay">
+          <h3>Skin Care</h3>
+          <p>De-Tan · Bleach · Cleanup · Facials · Treatments</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;">
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">De-Tan / Bleach</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Face and Neck</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Arms</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Half Arms</span></div><span class="svc-row-price"><span class="cur">₹</span>450</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Legs</span></div><span class="svc-row-price"><span class="cur">₹</span>700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Half Legs</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Back</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Half Back</span></div><span class="svc-row-price"><span class="cur">₹</span>400</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Front</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Half Front</span></div><span class="svc-row-price"><span class="cur">₹</span>400</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Stomach</span></div><span class="svc-row-price"><span class="cur">₹</span>400</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Feet</span></div><span class="svc-row-price"><span class="cur">₹</span>300</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Cleanup</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Deep Sea Mineral</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Vita C Cleanup</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Deep Cleansing Derma</span></div><span class="svc-row-price"><span class="cur">₹</span>2,000</span></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Add-On Masks</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Quick Glow Mask</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Mineral Mask</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Collagen Mask</span></div><span class="svc-row-price"><span class="cur">₹</span>2,000</span></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Treatment</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Eye Rescue</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Underarms Spa</span></div><span class="svc-row-price"><span class="cur">₹</span>1,700</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Facials</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Deep Sea Mineral</span></div><span class="svc-row-price"><span class="cur">₹</span>1,200</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Vita C Facial</span></div><span class="svc-row-price"><span class="cur">₹</span>1,700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Fruit Facial</span></div><span class="svc-row-price"><span class="cur">₹</span>2,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Pro Hydra</span></div><span class="svc-row-price"><span class="cur">₹</span>2,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Skeyndor Corrective</span></div><span class="svc-row-price"><span class="cur">₹</span>3,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Derma PROBright</span></div><span class="svc-row-price"><span class="cur">₹</span>4,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Derma AgeSmart</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAKEUP -->
+    <div class="cat-section" data-cat="makeup">
+      <div class="cat-banner-wrap">
+        <img class="cat-banner-img" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&q=80" alt="Makeup">
+        <div class="cat-banner-overlay">
+          <h3>Makeup & Styling</h3>
+          <p>Party · Bridal · HD · Hair Styling · Saree Draping</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Makeup</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Basic Makeup</span></div><span class="svc-row-price"><span class="cur">₹</span>3,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Party Makeup</span></div><span class="svc-row-price"><span class="cur">₹</span>4,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Liquid Makeup</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">HD Party Makeup</span></div><span class="svc-row-price"><span class="cur">₹</span>7,000</span></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Hair Styling</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Up Do</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Formal Hairstyle</span></div><span class="svc-row-price"><span class="cur">₹</span>700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Informal Hairstyle</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Braids</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Additional</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Saree Draping</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Bridal Makeup Trial</span></div><span class="svc-row-price"><span class="cur">₹</span>2,000</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="bridal-box">
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:24px;">
+              <div class="svc-row" style="background:rgba(201,160,122,.06);border-color:rgba(201,160,122,.2);">
+                <div class="svc-row-left"><div class="svc-row-dot" style="background:var(--gold);"></div><span class="svc-row-name" style="font-size:17px;">Bridal Liquid Makeup</span></div>
+                <span class="svc-row-price" style="font-size:16px;"><span class="cur">₹</span>15,000</span>
+              </div>
+              <div class="svc-row" style="background:rgba(201,160,122,.06);border-color:rgba(201,160,122,.2);">
+                <div class="svc-row-left"><div class="svc-row-dot" style="background:var(--gold);"></div><span class="svc-row-name" style="font-size:17px;">Bridal HD Makeup</span></div>
+                <span class="svc-row-price" style="font-size:16px;"><span class="cur">₹</span>20,000</span>
+              </div>
+            </div>
+            <div style="margin-top:20px;text-align:center;">
+              <button class="btn-primary" onclick="switchTab('book')" style="padding:12px 32px;">Book Bridal Consultation</button>
+            </div>
+          </div>
+          <div style="margin-top:20px;border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Bridal" style="width:100%;height:220px;object-fit:cover;display:block;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WELLNESS -->
+    <div class="cat-section" data-cat="wellness">
+      <div class="cat-banner-wrap">
+        <img class="cat-banner-img" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80" alt="Wellness">
+        <div class="cat-banner-overlay">
+          <h3>Wellness & Body</h3>
+          <p>Waxing · Threading · Manicure · Pedicure · Reflexology</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;">
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Threading</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Eyebrow</span></div><div class="svc-row-dual"><small>Reg / Premium</small>₹50 / ₹100</div></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Upper Lips</span></div><div class="svc-row-dual"><small>Reg / Premium</small>₹50 / ₹100</div></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Lower Lips</span></div><div class="svc-row-dual"><small>Reg / Premium</small>₹50 / ₹100</div></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Chin</span></div><div class="svc-row-dual"><small>Reg / Premium</small>₹100 / ₹120</div></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Forehead</span></div><div class="svc-row-dual"><small>Reg / Premium</small>₹100 / ₹120</div></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Sidelocks</span></div><div class="svc-row-dual"><small>Reg / Premium</small>₹100 / ₹150</div></div>
+          </div>
+          <div class="cat-title-row" style="margin-bottom:14px;margin-top:20px;"><h3 style="font-size:20px;">Waxing</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Arms</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Half Arms</span></div><span class="svc-row-price"><span class="cur">₹</span>350</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Legs</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Half Legs</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Underarms</span></div><span class="svc-row-price"><span class="cur">₹</span>150</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Brazilian</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Bikini Line</span></div><span class="svc-row-price"><span class="cur">₹</span>400</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Back / Front Waxing</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Midriff</span></div><span class="svc-row-price"><span class="cur">₹</span>300</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Hand & Feet</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Basic Manicure</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Basic Pedicure</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Spa Manicure</span></div><span class="svc-row-price"><span class="cur">₹</span>800</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Spa Pedicure</span></div><span class="svc-row-price"><span class="cur">₹</span>1,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Polishing Manicure</span></div><span class="svc-row-price"><span class="cur">₹</span>1,200</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Polishing Pedicure</span></div><span class="svc-row-price"><span class="cur">₹</span>1,400</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="cat-title-row" style="margin-bottom:14px;"><h3 style="font-size:20px;">Reflexology</h3><div class="cat-line"></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Foot</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Hands</span></div><span class="svc-row-price"><span class="cur">₹</span>600</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Leg</span></div><span class="svc-row-price"><span class="cur">₹</span>700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Back</span></div><span class="svc-row-price"><span class="cur">₹</span>700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Leg Polishing</span></div><span class="svc-row-price"><span class="cur">₹</span>700</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Hand Polishing</span></div><span class="svc-row-price"><span class="cur">₹</span>1,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Back Polishing</span></div><span class="svc-row-price"><span class="cur">₹</span>2,000</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Body</span></div><span class="svc-row-price"><span class="cur">₹</span>2,500</span></div>
+            <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Full Body Polishing</span></div><span class="svc-row-price"><span class="cur">₹</span>5,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAILS -->
+    <div class="cat-section" data-cat="nails">
+      <div class="cat-banner-wrap">
+        <img class="cat-banner-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&q=80" alt="Nails">
+        <div class="cat-banner-overlay">
+          <h3>Nails</h3>
+          <p>Art · Glitter · Gel · Extensions</p>
+        </div>
+      </div>
+      <div style="max-width:500px;display:flex;flex-direction:column;gap:10px;">
+        <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Nail Art</span></div><span class="svc-row-price"><span class="cur">₹</span>300</span></div>
+        <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Glitter</span></div><span class="svc-row-price"><span class="cur">₹</span>300</span></div>
+        <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Gel Polish</span></div><span class="svc-row-price"><span class="cur">₹</span>500</span></div>
+        <div class="svc-row"><div class="svc-row-left"><div class="svc-row-dot"></div><span class="svc-row-name">Nail Extensions</span></div><span class="svc-row-price"><span class="cur">₹</span>1,200</span></div>
+      </div>
+    </div>
+
+  </div><!-- end services-page -->
+</div>
+
+<!-- ══════ GALLERY TAB ══════ -->
+<div id="tab-gallery" class="tab-panel">
+  <div class="gallery-page">
+    <div class="page-header">
+      <span class="tag">Visual Journey</span>
+      <h1>Our Gallery</h1>
+      <p>A glimpse into the world of The Mirror</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Hair Styling</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Makeup">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Glam Makeup</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nails">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Nail Art</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Facial">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Luxury Facial</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Bridal">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Bridal Look</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80" alt="Spa">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Spa Treatment</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Colour">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Hair Colour</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Salon">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Our Salon</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Interior">
+        <div class="gallery-item-overlay"><span class="gallery-item-label">Luxury Interior</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ══════ BOOK NOW TAB ══════ -->
+<div id="tab-book" class="tab-panel">
+  <div class="booking-page">
+    <div class="page-header">
+      <span class="tag">Reserve Your Moment</span>
+      <h1>Book Now</h1>
+      <p>Choose your service, pick your time, and leave the rest to us</p>
+    </div>
+
+    <!-- Steps bar -->
+    <div class="steps-bar">
+      <div class="step active" id="step-ind-1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Service</span>
+      </div>
+      <div class="step-line" id="line-1"></div>
+      <div class="step" id="step-ind-2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Date & Time</span>
+      </div>
+      <div class="step-line" id="line-2"></div>
+      <div class="step" id="step-ind-3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Your Details</span>
+      </div>
+      <div class="step-line" id="line-3"></div>
+      <div class="step" id="step-ind-4">
+        <div class="step-circle">4</div>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Service -->
+    <div class="step-panel active" id="step-1">
+      <div class="service-select-grid">
+        <div class="svc-select-card" onclick="selectCategory(this,'Hair')"><span class="svc-select-icon">💇</span><div class="svc-select-name">Hair</div><div class="svc-select-from">From ₹300</div></div>
+        <div class="svc-select-card" onclick="selectCategory(this,'Skin Care')"><span class="svc-select-icon">✨</span><div class="svc-select-name">Skin Care</div><div class="svc-select-from">From ₹500</div></div>
+        <div class="svc-select-card" onclick="selectCategory(this,'Makeup')"><span class="svc-select-icon">💄</span><div class="svc-select-name">Makeup</div><div class="svc-select-from">From ₹3,500</div></div>
+        <div class="svc-select-card" onclick="selectCategory(this,'Nails')"><span class="svc-select-icon">💅</span><div class="svc-select-name">Nails</div><div class="svc-select-from">From ₹300</div></div>
+        <div class="svc-select-card" onclick="selectCategory(this,'Wellness')"><span class="svc-select-icon">🌿</span><div class="svc-select-name">Wellness</div><div class="svc-select-from">From ₹500</div></div>
+        <div class="svc-select-card" onclick="selectCategory(this,'Bridal')"><span class="svc-select-icon">👰</span><div class="svc-select-name">Bridal</div><div class="svc-select-from">From ₹15,000</div></div>
+      </div>
+      <div class="specific-service-wrap" id="specific-wrap" style="display:none;">
+        <label class="form-label">Select Specific Service</label>
+        <select class="form-select" id="specific-service" onchange="updateSelectedService()">
+          <option value="">— Choose a service —</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <div></div>
+        <button class="btn-next" onclick="goStep(2)">Next: Pick Date →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Date & Time -->
+    <div class="step-panel" id="step-2">
+      <div class="booking-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+          <div>
+            <label class="form-label">Select Date</label>
+            <div class="date-nav">
+              <button onclick="changeMonth(-1)">‹</button>
+              <h4 id="cal-title"></h4>
+              <button onclick="changeMonth(1)">›</button>
+            </div>
+            <div class="date-grid" id="cal-days-header">
+              <div class="date-day-name">Su</div><div class="date-day-name">Mo</div><div class="date-day-name">Tu</div>
+              <div class="date-day-name">We</div><div class="date-day-name">Th</div><div class="date-day-name">Fr</div><div class="date-day-name">Sa</div>
+            </div>
+            <div class="date-grid" id="cal-grid"></div>
+          </div>
+          <div>
+            <label class="form-label">Select Time Slot</label>
+            <div class="slots-legend">
+              <div class="legend-item"><div class="legend-dot avail"></div>Available</div>
+              <div class="legend-item"><div class="legend-dot taken"></div>Booked</div>
+              <div class="legend-item"><div class="legend-dot sel"></div>Your pick</div>
+            </div>
+            <div class="time-slots" id="time-slots-grid"></div>
+            <div class="conflict-msg" id="conflict-msg">
+              ⚠️ This slot is already booked. Please choose a different time or <strong style="color:var(--rose-lt);margin-left:4px;">call us at 8999009879</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn-back" onclick="goStep(1)">← Back</button>
+        <button class="btn-next" onclick="goStep(3)">Next: Your Details →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Details -->
+    <div class="step-panel" id="step-3">
+      <div class="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" id="client-name" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" type="tel" id="client-phone" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email (optional)</label>
+          <input class="form-input" type="email" id="client-email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special Requests</label>
+          <textarea class="form-textarea" id="client-notes" placeholder="Any preferences, allergies, or special requests..."></textarea>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn-back" onclick="goStep(2)">← Back</button>
+        <button class="btn-next" onclick="goStep(4)">Review Booking →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Confirm -->
+    <div class="step-panel" id="step-4">
+      <div class="booking-summary">
+        <h4>Your Booking Summary</h4>
+        <div class="summary-row"><span>Service</span><span id="sum-service">—</span></div>
+        <div class="summary-row"><span>Date</span><span id="sum-date">—</span></div>
+        <div class="summary-row"><span>Time</span><span id="sum-time">—</span></div>
+        <div class="summary-row"><span>Name</span><span id="sum-name">—</span></div>
+        <div class="summary-row"><span>Phone</span><span id="sum-phone">—</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="goStep(3)">← Edit</button>
+        <button class="btn-confirm" onclick="confirmBooking()">✦ Confirm Booking</button>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div id="booking-confirmed" style="display:none;">
+      <div class="confirmation">
+        <div class="confirm-icon">🌸</div>
+        <h2>You're All Set!</h2>
+        <p>Your appointment has been requested. Our team will confirm within 2 hours via WhatsApp or call.</p>
+        <div class="confirm-details">
+          <div class="confirm-item"><label>Service</label><span id="conf-service"></span></div>
+          <div class="confirm-item"><label>Date</label><span id="conf-date"></span></div>
+          <div class="confirm-item"><label>Time</label><span id="conf-time"></span></div>
+          <div class="confirm-item"><label>Contact</label><span>8999009879</span></div>
+        </div>
+        <button class="btn-primary" onclick="resetBooking()">Book Another Session</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// CURSOR
+// ═══════════════════════════════════════════
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+
+// ═══════════════════════════════════════════
+// PETALS
+// ═══════════════════════════════════════════
+const petalShapes = ['🌸','🌺','✿','❀','✽'];
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalShapes[Math.floor(Math.random() * petalShapes.length)];
+  p.style.cssText = `
+    left:${Math.random()*100}vw;
+    font-size:${10+Math.random()*16}px;
+    animation-duration:${8+Math.random()*10}s;
+    animation-delay:${Math.random()*3}s;
+  `;
+  document.getElementById('petals-container').appendChild(p);
+  setTimeout(() => p.remove(), 22000);
+}
+setInterval(spawnPetal, 1800);
+spawnPetal(); spawnPetal(); spawnPetal();
+
+// ═══════════════════════════════════════════
+// NAV SCROLL
+// ═══════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ═══════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════
+function switchTab(tab, cat) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  const tabs = ['home','services','gallery','book'];
+  const idx = tabs.indexOf(tab);
+  document.querySelectorAll('.nav-tab')[idx]?.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (cat) { setTimeout(() => filterCat(cat), 100); }
+}
+
+// ═══════════════════════════════════════════
+// SERVICE FILTER
+// ═══════════════════════════════════════════
+function filterCat(cat, btn) {
+  if (btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.querySelectorAll('.cat-section').forEach(s => {
+    if (cat === 'all' || s.dataset.cat === cat) {
+      s.classList.remove('hidden');
+    } else {
+      s.classList.add('hidden');
+    }
+  });
+  // Scroll to first visible section
+  const first = document.querySelector('.cat-section:not(.hidden)');
+  if (first) first.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ═══════════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════════
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ═══════════════════════════════════════════
+// GALLERY LIGHTBOX
+// ═══════════════════════════════════════════
+function openLightbox(item) {
+  document.getElementById('lightbox-img').src = item.querySelector('img').src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════
+// BOOKING SYSTEM
+// ═══════════════════════════════════════════
+const serviceOptions = {
+  'Hair': ['Flicks Cut — ₹300','Styling Hair Cut — ₹600','Advance Hair Cut — ₹1,000','Oil Massage — ₹500','Blow Dry (Shoulder) — ₹500','Ironing (Shoulder) — ₹600','Hair Repairing — ₹1,000','Keratin (Shoulder) — ₹4,000','Hair Botox (Crown) — ₹2,500'],
+  'Skin Care': ['Deep Sea Mineral Cleanup — ₹1,000','Vita C Cleanup — ₹1,500','Vita C Facial — ₹1,700','Pro Hydra Facial — ₹2,500','Derma PROBright — ₹4,500','Derma AgeSmart — ₹5,000','Eye Rescue — ₹1,500'],
+  'Makeup': ['Basic Makeup — ₹3,500','Party Makeup — ₹4,500','Liquid Makeup — ₹5,000','HD Party Makeup — ₹7,000','Saree Draping — ₹500','Bridal Trial — ₹2,000'],
+  'Nails': ['Nail Art — ₹300','Glitter — ₹300','Gel Polish — ₹500','Nail Extensions — ₹1,200'],
+  'Wellness': ['Basic Manicure — ₹500','Spa Pedicure — ₹1,000','Full Body Reflexology — ₹2,500','Full Body Polishing — ₹5,000','Waxing Full Arms — ₹500'],
+  'Bridal': ['Bridal Liquid Makeup — ₹15,000','Bridal HD Makeup — ₹20,000']
+};
+// Simulate some pre-booked slots per date
+const bookedSlots = { '10:00 AM':false,'11:00 AM':false,'12:00 PM':false,'1:00 PM':false,'2:00 PM':false,'3:00 PM':false,'4:00 PM':false,'5:00 PM':false,'6:00 PM':false,'7:00 PM':false };
+const simulatedBooked = {'10:00 AM':true,'1:00 PM':true,'4:00 PM':true}; // Simulated booked
+
+let booking = { category:'', service:'', date:'', time:'', name:'', phone:'', email:'', notes:'' };
+let calYear, calMonth;
+const now = new Date();
+calYear = now.getFullYear();
+calMonth = now.getMonth();
+
+function selectCategory(el, cat) {
+  document.querySelectorAll('.svc-select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  booking.category = cat;
+  booking.service = '';
+  const wrap = document.getElementById('specific-wrap');
+  const sel = document.getElementById('specific-service');
+  sel.innerHTML = '<option value="">— Choose a service —</option>';
+  serviceOptions[cat].forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s; opt.textContent = s;
+    sel.appendChild(opt);
+  });
+  wrap.style.display = 'block';
+}
+
+function updateSelectedService() {
+  booking.service = document.getElementById('specific-service').value;
+}
+
+function renderCalendar() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-title').textContent = months[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const days = new Date(calYear, calMonth+1, 0).getDate();
+  for (let i=0;i<first;i++) {
+    const c=document.createElement('div');c.className='date-cell empty';grid.appendChild(c);
+  }
+  for (let d=1;d<=days;d++) {
+    const c=document.createElement('div');c.className='date-cell';c.textContent=d;
+    const thisDate = new Date(calYear,calMonth,d);
+    const todayDate = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    if (thisDate < todayDate) { c.classList.add('disabled'); }
+    else {
+      const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (ds===booking.date) c.classList.add('selected');
+      if (d===now.getDate() && calMonth===now.getMonth() && calYear===now.getFullYear()) c.classList.add('today');
+      c.onclick = () => selectDate(ds, c);
+    }
+    grid.appendChild(c);
+  }
+}
+
+function selectDate(ds, el) {
+  booking.date = ds;
+  booking.time = '';
+  document.querySelectorAll('.date-cell').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  renderTimeSlots();
+}
+
+function renderTimeSlots() {
+  const g = document.getElementById('time-slots-grid');
+  g.innerHTML = '';
+  const slots = ['10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM'];
+  slots.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'time-slot';
+    d.textContent = t;
+    if (simulatedBooked[t]) {
+      d.classList.add('booked');
+      d.title = 'Already booked';
+    } else {
+      if (t===booking.time) d.classList.add('selected');
+      d.onclick = () => selectTime(t, d);
+    }
+    g.appendChild(d);
+  });
+}
+
+function selectTime(t, el) {
+  if (simulatedBooked[t]) {
+    document.getElementById('conflict-msg').classList.add('show');
+    return;
+  }
+  document.getElementById('conflict-msg').classList.remove('show');
+  booking.time = t;
+  document.querySelectorAll('.time-slot:not(.booked)').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth>11){calMonth=0;calYear++;}
+  if (calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+
+function goStep(n) {
+  if (n===2) {
+    if (!booking.category) { alert('Please select a service category first.'); return; }
+    if (!booking.service) { alert('Please select a specific service.'); return; }
+    renderCalendar();
+    renderTimeSlots();
+  }
+  if (n===3) {
+    if (!booking.date) { alert('Please select a date.'); return; }
+    if (!booking.time) { alert('Please select a time slot.'); return; }
+  }
+  if (n===4) {
+    const name = document.getElementById('client-name').value.trim();
+    const phone = document.getElementById('client-phone').value.trim();
+    if (!name) { alert('Please enter your name.'); return; }
+    if (!phone) { alert('Please enter your phone number.'); return; }
+    booking.name = name; booking.phone = phone;
+    booking.email = document.getElementById('client-email').value;
+    booking.notes = document.getElementById('client-notes').value;
+    // Populate summary
+    document.getElementById('sum-service').textContent = booking.service;
+    document.getElementById('sum-date').textContent = booking.date;
+    document.getElementById('sum-time').textContent = booking.time;
+    document.getElementById('sum-name').textContent = booking.name;
+    document.getElementById('sum-phone').textContent = booking.phone;
+  }
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('step-'+n).classList.add('active');
+  // Update step indicators
+  for (let i=1;i<=4;i++) {
+    const ind = document.getElementById('step-ind-'+i);
+    ind.classList.remove('active','done');
+    if (i<n) ind.classList.add('done');
+    if (i===n) ind.classList.add('active');
+    if (i<4) document.getElementById('line-'+i)?.classList.toggle('done', i<n);
+  }
+}
+
+function confirmBooking() {
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('booking-confirmed').style.display='block';
+  document.getElementById('conf-service').textContent = booking.service;
+  document.getElementById('conf-date').textContent = booking.date;
+  document.getElementById('conf-time').textContent = booking.time;
+  // Scroll to confirmation
+  document.getElementById('booking-confirmed').scrollIntoView({behavior:'smooth'});
+}
+
+function resetBooking() {
+  booking = {category:'',service:'',date:'',time:'',name:'',phone:'',email:'',notes:''};
+  document.getElementById('booking-confirmed').style.display='none';
+  document.querySelectorAll('.svc-select-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('specific-wrap').style.display='none';
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  for (let i=1;i<=4;i++) {
+    const ind=document.getElementById('step-ind-'+i);
+    ind.classList.remove('active','done');
+    if (i===1) ind.classList.add('active');
+  }
+}
+
+// Init calendar
+renderCalendar();
+renderTimeSlots();
+</script>
+</body>
+</html>
